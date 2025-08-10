@@ -1,0 +1,605 @@
+/*
+ * Global styles and variables
+ *
+ * This stylesheet defines the core visual identity of the Small Steps site.
+ * Colors are defined as CSS variables at the root so they can be easily
+ * adjusted in one place. Layouts are built using flexbox and grid for
+ * responsiveness, with a clean, modern aesthetic inspired by the provided
+ * palette. Animations and transitions are used subtly to give life to
+ * interactive elements without overwhelming the user.
+ */
+
+:root {
+    --color-primary: #9CAFAA;      /* Soft sage – used for primary action buttons */
+    --color-secondary: #D6A99D;    /* Warm blush – used for secondary actions and hovers */
+    --color-bg-light: #FBF3D5;     /* Pale cream – starting colour of hero gradient */
+    --color-bg-light2: #D6DAC8;    /* Light moss – ending colour of hero gradient and panels */
+    --color-accent: #5F665A;       /* Deep olive – used for text and accents */
+    --color-white: #FFFFFF;
+    --color-shadow: rgba(0, 0, 0, 0.1);
+    --max-content-width: 1200px;
+    --transition-speed: 0.3s;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--color-accent);
+    background: var(--color-white);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Navbar */
+header {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    z-index: 20;
+    background: var(--color-white);
+    box-shadow: 0 2px 4px var(--color-shadow);
+}
+
+.navbar {
+    max-width: var(--max-content-width);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.5rem;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+}
+
+.nav-links li a {
+    font-weight: 500;
+    transition: color var(--transition-speed);
+}
+
+.nav-links li a:hover {
+    color: var(--color-secondary);
+}
+
+/* Hamburger menu (mobile) */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+    cursor: pointer;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background: var(--color-accent);
+    border-radius: 2px;
+    transition: transform var(--transition-speed);
+}
+
+/* Hero Section */
+.hero {
+    position: relative;
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 4rem 1rem 6rem;
+    background: linear-gradient(135deg, var(--color-bg-light) 0%, var(--color-bg-light2) 100%);
+    overflow: hidden;
+}
+
+/* Floating icons in hero */
+.floating-icons {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.floating-icons i {
+    position: absolute;
+    font-size: 4rem;
+    color: rgba(153, 168, 138, 0.3);
+    animation: drift 20s linear infinite;
+}
+
+/* Position each icon at different starting points and animation durations */
+.floating-icons i:nth-child(1) {
+    top: 10%;
+    left: -10%;
+    animation-duration: 25s;
+}
+.floating-icons i:nth-child(2) {
+    top: 60%;
+    left: 120%;
+    animation-duration: 30s;
+}
+.floating-icons i:nth-child(3) {
+    top: 80%;
+    left: -20%;
+    animation-duration: 35s;
+}
+
+@keyframes drift {
+    0% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+    50% {
+        transform: translate(-50px, -80px) rotate(180deg);
+    }
+    100% {
+        transform: translate(0, 0) rotate(360deg);
+    }
+}
+
+.hero-content {
+    z-index: 2;
+    max-width: 800px;
+}
+
+.hero h1 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--color-accent);
+}
+
+.hero p {
+    font-size: 1.2rem;
+    font-weight: 300;
+    margin-bottom: 2rem;
+    color: var(--color-accent);
+}
+
+.cta-buttons {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.btn {
+    display: inline-block;
+    padding: 0.8rem 1.6rem;
+    border-radius: 30px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: background var(--transition-speed), color var(--transition-speed), transform var(--transition-speed);
+    text-align: center;
+}
+
+.btn.primary {
+    background: var(--color-primary);
+    color: var(--color-accent);
+}
+.btn.primary:hover {
+    background: var(--color-secondary);
+    color: var(--color-accent);
+    transform: translateY(-2px);
+}
+
+.btn.secondary {
+    background: var(--color-secondary);
+    color: var(--color-white);
+}
+.btn.secondary:hover {
+    background: var(--color-primary);
+    color: var(--color-accent);
+    transform: translateY(-2px);
+}
+
+.btn.tertiary {
+    background: var(--color-bg-light2);
+    color: var(--color-accent);
+    border: 1px solid var(--color-primary);
+}
+.btn.tertiary:hover {
+    background: var(--color-primary);
+    color: var(--color-accent);
+    transform: translateY(-2px);
+}
+
+/* Highlight card */
+.highlight-card {
+    position: absolute;
+    bottom: -3rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 600px;
+    background: var(--color-white);
+    border-radius: 1rem;
+    box-shadow: 0 8px 16px var(--color-shadow);
+    padding: 1.5rem;
+    text-align: left;
+    display: none; /* will be shown via JS */
+    z-index: 3;
+}
+
+.highlight-card h4 {
+    margin-bottom: 0.5rem;
+    font-size: 1.2rem;
+    color: var(--color-primary);
+    font-weight: 600;
+}
+.highlight-card p {
+    font-size: 1rem;
+}
+
+/* Sections */
+.section {
+    padding: 6rem 1rem 4rem;
+    max-width: var(--max-content-width);
+    margin: 0 auto;
+}
+.section:nth-child(even) {
+    background: var(--color-bg-light);
+}
+
+.section h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+    font-size: 2rem;
+    color: var(--color-accent);
+}
+
+/* Cards container */
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    justify-content: center;
+}
+
+.card {
+    background: var(--color-bg-light2);
+    border-radius: 1rem;
+    padding: 2rem;
+    flex: 1 1 260px;
+    max-width: 350px;
+    text-align: center;
+    box-shadow: 0 4px 8px var(--color-shadow);
+    transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+    position: relative;
+}
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 24px var(--color-shadow);
+}
+.card i {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    color: var(--color-primary);
+}
+.card h3 {
+    margin-bottom: 0.5rem;
+    font-size: 1.5rem;
+    color: var(--color-accent);
+}
+.card p {
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+    color: var(--color-accent);
+}
+
+/* Modals */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    backdrop-filter: blur(4px);
+    background: rgba(0, 0, 0, 0.4);
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+    overflow-y: auto;
+    padding: 2rem;
+}
+
+.modal-content {
+    background: var(--color-bg-light);
+    border-radius: 1rem;
+    padding: 2rem;
+    width: 100%;
+    max-width: 600px;
+    position: relative;
+    box-shadow: 0 8px 16px var(--color-shadow);
+    animation: fadeIn var(--transition-speed) ease;
+}
+
+.modal-content.large {
+    max-width: 900px;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.close {
+    position: absolute;
+    top: 1rem;
+    right: 1.5rem;
+    font-size: 1.5rem;
+    color: var(--color-secondary);
+    cursor: pointer;
+    transition: color var(--transition-speed);
+}
+.close:hover {
+    color: var(--color-primary);
+}
+
+.modal .form-group {
+    margin-bottom: 1.5rem;
+}
+.modal label {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-weight: 500;
+}
+.modal input[type="text"],
+.modal input[type="number"] {
+    width: 100%;
+    padding: 0.6rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--color-primary);
+    font-size: 1rem;
+}
+.modal input[type="range"] {
+    width: 100%;
+    margin-bottom: 1rem;
+}
+
+.result {
+    margin-top: 1rem;
+    font-weight: 500;
+    color: var(--color-primary);
+}
+
+/* Learning and community modules */
+.learning-modules, .community-modules {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    justify-content: center;
+}
+
+.module {
+    background: var(--color-bg-light2);
+    border-radius: 1rem;
+    padding: 2rem;
+    flex: 1 1 260px;
+    max-width: 350px;
+    box-shadow: 0 4px 8px var(--color-shadow);
+    transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+}
+.module:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px var(--color-shadow);
+}
+.module h3 {
+    margin-bottom: 0.5rem;
+    font-size: 1.4rem;
+    color: var(--color-accent);
+    font-weight: 600;
+}
+.module p {
+    margin-bottom: 1rem;
+    color: var(--color-accent);
+    font-size: 0.95rem;
+}
+.module input[type="text"],
+.module input[type="number"] {
+    width: 100%;
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--color-primary);
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+}
+.module button {
+    margin-top: 0.5rem;
+}
+.module ul {
+    list-style-type: disc;
+    margin: 0.5rem 0 0 1.2rem;
+    font-size: 0.9rem;
+    color: var(--color-accent);
+}
+.module .response {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--color-secondary);
+}
+
+/* Accordion for skill shortcuts */
+.accordion {
+    margin-top: 1rem;
+}
+
+.accordion-item {
+    border-bottom: 1px solid var(--color-primary);
+}
+.accordion-item button {
+    width: 100%;
+    padding: 0.8rem;
+    text-align: left;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-weight: 600;
+    color: var(--color-accent);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: color var(--transition-speed);
+}
+.accordion-item button:hover {
+    color: var(--color-secondary);
+}
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+    padding: 0 0.8rem;
+}
+.accordion-content p {
+    margin: 0.5rem 0;
+    font-size: 0.9rem;
+}
+
+/* Micro-learning */
+.micro {
+    min-height: 60px;
+    background: var(--color-bg-light);
+    border-radius: 0.5rem;
+    padding: 0.8rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+    color: var(--color-accent);
+}
+
+/* Random Acts idea */
+.idea {
+    min-height: 60px;
+    background: var(--color-bg-light);
+    border-radius: 0.5rem;
+    padding: 0.8rem;
+    font-size: 0.95rem;
+    margin-bottom: 0.5rem;
+    color: var(--color-accent);
+}
+
+/* Volunteer results */
+#volunteer-results {
+    margin-top: 0.5rem;
+    max-height: 150px;
+    overflow-y: auto;
+    padding-left: 1.2rem;
+}
+#volunteer-results li {
+    margin-bottom: 0.4rem;
+    font-size: 0.9rem;
+}
+
+/* Donation tracker */
+.tracker {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+.impact {
+    margin-top: 0.5rem;
+    font-size: 0.95rem;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 2rem 1rem;
+    background: var(--color-bg-light2);
+    color: var(--color-accent);
+    font-size: 0.9rem;
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+    .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        height: 100%;
+        width: 60%;
+        background: var(--color-white);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 6rem 2rem;
+        gap: 1.5rem;
+        box-shadow: -4px 0 8px var(--color-shadow);
+        transition: right var(--transition-speed);
+        z-index: 40;
+    }
+    .nav-links.active {
+        right: 0;
+    }
+    .hamburger {
+        display: flex;
+    }
+    /* Adjust hero text sizes */
+    .hero h1 {
+        font-size: 2rem;
+    }
+    .hero p {
+        font-size: 1rem;
+    }
+    .floating-icons i {
+        font-size: 3rem;
+    }
+    .card, .module {
+        flex: 1 1 100%;
+        max-width: 100%;
+    }
+    .highlight-card {
+        display: none !important;
+    }
+}
+
+/* Extra small devices (phones) */
+@media (max-width: 480px) {
+    body {
+        font-size: 14px;
+    }
+    .hero h1 {
+        font-size: 1.8rem;
+    }
+    .hero p {
+        font-size: 0.95rem;
+    }
+    .btn {
+        padding: 0.7rem 1.4rem;
+        font-size: 0.9rem;
+    }
+    .card h3 {
+        font-size: 1.3rem;
+    }
+    .section h2 {
+        font-size: 1.6rem;
+    }
+    /* Adjust modal content width for small screens */
+    .modal-content {
+        max-width: 90%;
+        padding: 1.5rem;
+    }
+    .modal-content.large {
+        max-width: 95%;
+    }
+}

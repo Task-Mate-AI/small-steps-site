@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Ensure proper scaling on mobile devices, especially iPhones -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <!-- Enable web app mode on iOS and set an app title -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Small Steps">
+    <!-- Prevent iOS from automatically detecting numbers as phone links -->
+    <meta name="format-detection" content="telephone=no">
+    <title>Small Steps – Big Impact</title>
+    <!-- Google Fonts for friendly typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Icons (Font Awesome) for simple illustrative elements -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-p4n5E56+1eXo/GulHXH/lwFq+0GNT5us8PUEJFKYYG/5AzcP84QK5mY0Axmb/N0HO1+Rm8NsXxZr2tQ/6y89ig==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">Small Steps</div>
+            <ul class="nav-links">
+                <li><a href="#problem-solving">Problem‑Solving</a></li>
+                <li><a href="#learning">Learning</a></li>
+                <li><a href="#community-good">Community Good</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="top">
+        <!-- Floating illustrations -->
+        <div class="floating-icons">
+            <i class="fa-solid fa-lightbulb"></i>
+            <i class="fa-solid fa-book-open"></i>
+            <i class="fa-solid fa-handshake"></i>
+        </div>
+        <div class="hero-content">
+            <h1>Small Steps. Big Impact.</h1>
+            <p>Turn everyday moments into opportunities to learn, grow, and make the world brighter — one tip, one skill, one act of kindness at a time.</p>
+            <div class="cta-buttons">
+                <a href="#problem-solving" class="btn primary">Start Exploring</a>
+                <a href="#random-acts" class="btn secondary">Take Today’s Challenge</a>
+            </div>
+        </div>
+        <div class="highlight-card" id="highlight-card">
+            <!-- Highlight content will be injected here by JS -->
+        </div>
+    </section>
+
+    <!-- Problem Solving Hub -->
+    <section class="section" id="problem-solving">
+        <h2>Everyday Problem‑Solving Hub</h2>
+        <div class="cards">
+            <div class="card" id="life-hacks-card">
+                <i class="fa-solid fa-lightbulb"></i>
+                <h3>Life Hacks &amp; Productivity</h3>
+                <p>Quick tips, clever tools, and time‑savers to simplify your routines.</p>
+                <button class="btn tertiary" onclick="openModule('life-hacks')">Explore Tips</button>
+            </div>
+            <div class="card" id="skill-shortcuts-card">
+                <i class="fa-solid fa-rocket"></i>
+                <h3>Skill Shortcuts</h3>
+                <p>Learn languages, cooking, coding and more with bite‑sized steps.</p>
+                <button class="btn tertiary" onclick="openModule('skill-shortcuts')">Start Learning</button>
+            </div>
+            <div class="card" id="decision-helper-card">
+                <i class="fa-solid fa-scale-balanced"></i>
+                <h3>Decision Helper</h3>
+                <p>Structured questions to bring clarity to personal or professional choices.</p>
+                <button class="btn tertiary" onclick="openModule('decision-helper')">Get Started</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Life Hacks Module (modal) -->
+    <div class="modal" id="life-hacks-modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('life-hacks-modal')">&times;</span>
+            <h2>Life Hacks &amp; Productivity</h2>
+            <p class="intro">Here’s a simple tip to improve your day:</p>
+            <p id="life-hack-tip" class="tip"></p>
+            <button class="btn primary" onclick="showLifeHack()">Show Another Tip</button>
+        </div>
+    </div>
+
+    <!-- Skill Shortcuts Module (modal) -->
+    <div class="modal" id="skill-shortcuts-modal">
+        <div class="modal-content large">
+            <span class="close" onclick="closeModal('skill-shortcuts-modal')">&times;</span>
+            <h2>Skill Shortcuts</h2>
+            <div class="accordion" id="skills-accordion">
+                <!-- Accordions injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Decision Helper Module (modal) -->
+    <div class="modal" id="decision-helper-modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('decision-helper-modal')">&times;</span>
+            <h2>Decision Helper</h2>
+            <form id="decision-form" onsubmit="return processDecision(event)">
+                <div class="form-group">
+                    <label for="optionA">Option A</label>
+                    <input type="text" id="optionA" name="optionA" placeholder="e.g., Take the job offer" required>
+                </div>
+                <div class="form-group">
+                    <label for="optionB">Option B</label>
+                    <input type="text" id="optionB" name="optionB" placeholder="e.g., Stay where you are" required>
+                </div>
+                <div class="form-group">
+                    <label>How important is…</label>
+                    <label for="importance-cost">Cost</label>
+                    <input type="range" id="importance-cost" name="cost" min="1" max="5" value="3">
+                    <label for="importance-time">Time</label>
+                    <input type="range" id="importance-time" name="time" min="1" max="5" value="3">
+                    <label for="importance-enjoyment">Enjoyment</label>
+                    <input type="range" id="importance-enjoyment" name="enjoyment" min="1" max="5" value="3">
+                </div>
+                <button type="submit" class="btn primary">Help Me Decide</button>
+            </form>
+            <div id="decision-result" class="result"></div>
+        </div>
+    </div>
+
+    <!-- Knowledge Sharing & Learning Section -->
+    <section class="section" id="learning">
+        <h2>Knowledge Sharing &amp; Learning</h2>
+        <div class="learning-modules">
+            <!-- Explain Like I’m Five -->
+            <div class="module">
+                <h3>Explain Like I’m Five</h3>
+                <p>Simplify complex topics into friendly, easy‑to‑understand language.</p>
+                <input type="text" id="eli5-topic" placeholder="Enter a topic (e.g., Blockchain)" />
+                <button class="btn secondary" onclick="explainLikeImFive()">Explain</button>
+                <p id="eli5-result" class="result"></p>
+            </div>
+            <!-- Expert Q&A Hub -->
+            <div class="module">
+                <h3>Expert Q&A</h3>
+                <p>Ask questions and explore curated answers from our team.</p>
+                <form id="qa-form" onsubmit="return sendQuestion(event)">
+                    <input type="text" id="qa-question" placeholder="Your question" required />
+                    <button type="submit" class="btn secondary">Ask</button>
+                </form>
+                <div id="qa-response" class="response"></div>
+                <div class="qa-samples">
+                    <h4>Popular Questions</h4>
+                    <ul>
+                        <li>How do I start learning a new language effectively?</li>
+                        <li>What’s a simple way to organise my day?</li>
+                        <li>How can I stay motivated while working from home?</li>
+                    </ul>
+                </div>
+            </div>
+            <!-- Micro-Learning Portal -->
+            <div class="module">
+                <h3>Micro‑Learning Portal</h3>
+                <p>Daily bite‑sized lessons, challenges, or facts to keep you learning.</p>
+                <div id="micro-learning" class="micro"></div>
+                <button class="btn secondary" onclick="nextMicroLesson()">Next Lesson</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Good Section -->
+    <section class="section" id="community-good">
+        <h2>Community Good</h2>
+        <div class="community-modules">
+            <!-- Local Volunteer Matcher -->
+            <div class="module">
+                <h3>Local Volunteer Matcher</h3>
+                <p>Connect with causes near you and start making a difference.</p>
+                <input type="text" id="volunteer-location" placeholder="Enter your city" />
+                <button class="btn secondary" onclick="findVolunteer()">Find Opportunities</button>
+                <ul id="volunteer-results" class="results"></ul>
+            </div>
+            <!-- Random Act of Kindness Generator -->
+            <div class="module" id="random-acts">
+                <h3>Random Act of Kindness</h3>
+                <p>Ideas to brighten someone’s day, one small act at a time.</p>
+                <p id="kindness-idea" class="idea"></p>
+                <button class="btn secondary" onclick="newKindnessIdea()">New Idea</button>
+            </div>
+            <!-- Donation Impact Tracker -->
+            <div class="module">
+                <h3>Donation Impact Tracker</h3>
+                <p>See how small contributions can make a real difference.</p>
+                <div class="tracker">
+                    <input type="number" id="donation-amount" placeholder="Enter donation (€)" min="1" />
+                    <button class="btn secondary" onclick="calculateImpact()">Track Impact</button>
+                </div>
+                <div id="impact-result" class="impact"></div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© <span id="current-year"></span> Small Steps. Built with love to help you thrive.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
